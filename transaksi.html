@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard Kasir</title>
+
+  
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    .container{
+      display:flex;
+      height:100vh;
+    }
+
+    
+
+    .sidebar{
+      width:250px;
+      background:white;
+      border-right:1px solid #ddd;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:40px;
+    }
+
+    .logo i{
+      font-size:35px;
+      color:#3498db;
+    }
+
+    .logo h1{
+      color:#3498db;
+      font-size:40px;
+    }
+
+    .menu{
+      list-style:none;
+    }
+
+    .menu li{
+      margin-bottom:15px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#333;
+      display:flex;
+      align-items:center;
+      gap:15px;
+      padding:12px 15px;
+      border-radius:30px;
+      transition:0.3s;
+    }
+
+    .menu a:hover,
+    .menu .active{
+      background:#4da3ff;
+      color:white;
+      box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .menu i{
+      font-size:20px;
+    }
+
+    .profile{
+      border:1px solid #ccc;
+      border-radius:10px;
+      padding:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .profile-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .profile i{
+      font-size:30px;
+      color:#5dade2;
+    }
+
+    
+
+    .main{
+      flex:1;
+      padding:30px;
+      display:flex;
+      gap:30px;
+    }
+
+
+    .products{
+      flex:2;
+    }
+
+    .products h2{
+      margin-bottom:20px;
+      font-size:40px;
+    }
+
+    .search{
+      background:#eee;
+      padding:12px 15px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width:300px;
+      margin-bottom:40px;
+    }
+
+    .search input{
+      border:none;
+      background:none;
+      outline:none;
+      width:100%;
+      font-size:16px;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border:1px solid #ccc;
+      border-radius:10px;
+      padding:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .card img{
+      width:70px;
+      height:70px;
+      object-fit:contain;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#1e90ff;
+      margin-top:10px;
+    }
+
+   
+
+    .cart{
+      width:350px;
+      background:white;
+      border:1px solid #ccc;
+      border-radius:10px;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .cart-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .cart-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+      border-bottom:1px solid #eee;
+      padding-bottom:15px;
+    }
+
+    .cart-item img{
+      width:50px;
+    }
+
+    .item-info{
+      flex:1;
+      margin-left:10px;
+    }
+
+    .item-info p{
+      color:#1e90ff;
+    }
+
+    .qty{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid #ccc;
+      border-radius:20px;
+      padding:5px 10px;
+    }
+
+    .qty button{
+      border:none;
+      background:none;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .summary{
+      margin-top:20px;
+    }
+
+    .summary-row{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+
+    .discount{
+      width:60px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      padding:5px;
+      text-align:center;
+    }
+
+    .total{
+      font-weight:bold;
+      margin-top:40px;
+    }
+
+    .pay-btn{
+      width:100%;
+      padding:15px;
+      background:#007bff;
+      color:white;
+      border:none;
+      border-radius:30px;
+      font-size:18px;
+      margin-top:30px;
+      cursor:pointer;
+    }
+
+    .pay-btn:hover{
+      background:#0062cc;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div>
+
+      <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h1>Kasir</h1>
+      </div>
+
+      <ul class="menu">
+
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="active">
+            <i class="fa-solid fa-cash-register"></i>
+            Transaksi
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-box"></i>
+            Produk
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-file-lines"></i>
+            Laporan
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-users"></i>
+            Pelanggan
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            Pengaturan
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <div class="profile">
+
+      <div class="profile-left">
+        <i class="fa-solid fa-circle-user"></i>
+
+        <div>
+          <strong>Admin</strong><br>
+          Kasir
+        </div>
+      </div>
+
+      <i class="fa-solid fa-chevron-down"></i>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- PRODUCT -->
+    <div class="products">
+
+      <h2>Transaksi</h2>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari produk">
+      </div>
+
+      <div class="product-grid">
+
+        <!-- CARD -->
+        <div class="card">
+          <img src="spite.png.png">
+          <h3>Sprite</h3>
+          <div class="price">Rp.5000</div>
+        </div>
+
+        <div class="card">
+          <img src="indomie.png.png">
+          <h3>Indomie goreng</h3>
+          <div class="price">Rp.4000</div>
+        </div>
+
+        <div class="card">
+          <img src="cola.png.png">
+          <h3>Coca cola</h3>
+          <div class="price">Rp.10,000</div>
+        </div>
+
+        <div class="card">
+          <img src="cheetos.png.png">
+          <h3>Cheetos</h3>
+          <div class="price">Rp.8000</div>
+        </div>
+
+        <div class="card">
+          <img src="air.png.png">
+          <h3>Air putih</h3>
+          <div class="price">Rp.5000</div>
+        </div>
+
+        <div class="card">
+          <img src="oreo.png.png">
+          <h3>Oreo</h3>
+          <div class="price">Rp.6000</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CART -->
+    <div class="cart">
+
+      <div>
+
+        <div class="cart-header">
+          <h3>Keranjang</h3>
+          <i class="fa-solid fa-trash" style="color:red;"></i>
+        </div>
+
+        <!-- ITEM -->
+        <div class="cart-item">
+
+          <img src="spite.png.png">
+
+          <div class="item-info">
+            <strong>Sprite</strong>
+            <p>Rp.5000</p>
+          </div>
+
+          <div class="qty">
+            <button>-</button>
+            1
+            <button>+</button>
+          </div>
+
+        </div>
+
+        <!-- ITEM -->
+        <div class="cart-item">
+
+          <img src="indomie.png.png">
+
+          <div class="item-info">
+            <strong>Indomie</strong>
+            <p>Rp.4000</p>
+          </div>
+
+          <div class="qty">
+            <button>-</button>
+            2
+            <button>+</button>
+          </div>
+
+        </div>
+
+        <!-- ITEM -->
+        <div class="cart-item">
+
+          <img src="cola.png.png">
+
+          <div class="item-info">
+            <strong>Coca cola</strong>
+            <p>Rp.10,000</p>
+          </div>
+
+          <div class="qty">
+            <button>-</button>
+            1
+            <button>+</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary">
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>Rp.23,000</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Diskon</span>
+          <input type="text" value="0" class="discount">
+          <span>Rp.0</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>TOTAL</span>
+          <span style="color:#1e90ff;">Rp.23,000</span>
+        </div>
+
+        <button class="pay-btn">
+          BAYAR
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
